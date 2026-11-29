@@ -94,5 +94,6 @@
     "Handling Large Files With Git LFS",
     "How Git Actually Stores Your Data",
     "Recap: Key Terms"
-  ]
+  ],
+  "yaaddiFile": "git.yaaddi"
 }
