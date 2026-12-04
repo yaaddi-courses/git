@@ -4,7 +4,7 @@
   "description": "The version control system behind almost every modern codebase — how to actually understand what it's doing, not just memorize commands.",
   "image": "cover.png",
   "file": "git.zip",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "tags": [
     "git",
     "version-control",
@@ -51,6 +51,11 @@
       "version": "1.1.5",
       "date": "2026-11-14",
       "notes": "Haiku review fixes: corrected factual errors and cards that did not match what their lesson teaches."
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-12-03",
+      "notes": "Added examples to glossary definitions and one card explanation."
     }
   ],
   "toc": [
