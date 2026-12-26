@@ -19,7 +19,7 @@ Notice that the old commit is not edited. Git makes a new commit with a new iden
 The flag `--amend` does this. On its own, it opens the editor with the old message. With `--no-edit`, it keeps the message and changes only the content.
 
 ## --fix and --redo {#fix}
-You may wonder about `--fix` and `--redo`. Neither exists in `git commit`. They are made-up names that people sometimes guess, because "fix the last commit" sounds like it should have such a flag. The real flag is `--amend`. If Git answers "unknown option", you have typed one of the made-up ones.
+You may wonder about `--fix` and `--redo`. `git commit` has no option called `--redo`, and no option called exactly `--fix`. Git does accept a long option shortened to its start, so it reads `--fix` as `--fixup`. That is a different tool: it makes an extra commit, meant to be squashed into an earlier one during a later tidy-up of history. To change your last commit, the flag is `--amend`.
 
 ## A worked example {#example}
 Suppose you made a commit and then saw two problems: the message has a typo, and a file was missing.
@@ -84,5 +84,5 @@ Another slip is amending a commit that has already been sent to a shared server.
 ## Key points {#key-points}
 - `git restore file` discards edits. `git restore --staged file` only unstages.
 - `git commit --amend` replaces the last commit with a corrected one.
-- `--fix` and `--redo` are not real options. The real one is `--amend`.
+- To fix the last commit, use `--amend`. `--redo` does not exist, and `--fix` means `--fixup`.
 - Amend only commits that nobody else has.

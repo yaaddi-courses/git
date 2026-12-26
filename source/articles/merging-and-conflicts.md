@@ -1,6 +1,6 @@
 # Merging branches and resolving conflicts
 
-**Covers:** git merge, fast-forward merge, three-way merge, merge conflict, --log
+**Covers:** git merge, fast-forward merge, fast-forward, three-way merge, merge conflict, --log
 
 ## Bringing two lines of work together {#overview}
 You have finished the work on your branch, and now it has to return to the main line. Git calls this merging. How it goes depends on one question: did the main line move while you were away? Most of the time Git finishes by itself. Sometimes it needs your decision, and this article shows you both cases.
@@ -10,6 +10,9 @@ You have finished the work on your branch, and now it has to return to the main 
 
 ## Fast-forward merge {#fast-forward-merge}
 The easiest case is a fast-forward merge. It happens when your branch has not diverged from the one being merged. If `main` has had no new commits since you branched off, Git can slide the `main` label forward to your newest commit. No new commit is made, and the history stays a straight line.
+
+## Fast-forward {#fast-forward}
+On its own, fast-forward describes the move itself: a branch label slides straight ahead to a newer commit. It happens whenever one side has nothing new of its own.
 
 ## Three-way merge {#three-way-merge}
 What if `main` moved too? A three-way merge happens when both branches have new commits since they split. Git looks at three points: the common ancestor (the last commit both branches share), the tip of one branch and the tip of the other. It combines the changes into one new commit, called a merge commit, which has two parents. The history then shows the split and the join.

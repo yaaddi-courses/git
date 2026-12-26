@@ -12,7 +12,7 @@ Commits you make on your machine stay private until you send them. Commits made 
 `git fetch` is the careful one. It downloads new commits from a remote without touching your own branch or files. It updates only your copies of the remote branches, such as `origin/main`, so you can look at what is new before you decide what to do. It is the quiet, safe command.
 
 ## git pull {#git-pull}
-`git pull` goes one step further. It downloads new commits from the remote and immediately merges them into your current branch, which makes it `git fetch` followed by `git merge`. It is convenient when you are sure you want the changes now, and surprising when you are not.
+`git pull` goes one step further. It downloads new commits from the remote and then updates your current branch. If you have no new commits of your own, the branch just moves forward. If both sides have new commits, Git by default stops and asks you to choose: `git pull --no-rebase` merges, and `git pull --rebase` replays your commits on top. The setting `pull.rebase` remembers your choice.
 
 ## Tracking branch {#tracking-branch}
 How does Git know which remote branch to use? Through a tracking branch, a local branch linked to a branch on a remote, so `git push` and `git pull` know where to go without arguments. When you clone, `main` tracks `origin/main` automatically. For a new branch, you create the link on the first push: `git push -u origin add-search-box`. The plural, tracking branches, means all such linked pairs, and `git status` uses them to tell you "your branch is ahead of origin/main by 2 commits".
@@ -36,7 +36,7 @@ Fetching changed nothing in your files. It only updated `origin/main`. Now you c
 git pull
 ```
 
-Because you already fetched, `git merge origin/main` does the same.
+Because you already fetched, `git merge origin/main` does the same here.
 
 Now you make 2 commits and push:
 
@@ -57,7 +57,7 @@ If your colleague pushed first, your push is rejected:
 ! [rejected]        main -> main (fetch first)
 ```
 
-The cure is to fetch, combine their work with yours and push again. Git is protecting their commits.
+The cure is to fetch, combine their work with yours (merge or rebase) and push again. Git is protecting their commits.
 
 A new branch needs its link once:
 
@@ -77,11 +77,11 @@ After that, plain `git push` and `git pull` work on it.
 A good habit is to fetch first, look, and then merge. It costs one extra command and avoids a merge at a bad moment, such as the middle of your work. In a team of 5 pushing daily, pulling blindly in the morning with uncommitted edits can create a conflict before you have had your coffee.
 
 ## A common mistake {#mistake}
-A common slip is using `git pull` with uncommitted work and getting a surprise merge or conflict. Fetch first, or commit your work.
+A common slip is using `git pull` with uncommitted work and getting an error or a conflict. Commit your work before you pull.
 
 Another slip is pushing to the wrong branch because no tracking link exists. Read the output of `git status` before you push.
 
 ## Key points {#key-points}
-- `git push` sends commits. `git fetch` receives without changing your branch. `git pull` is fetch plus merge.
+- `git push` sends commits. `git fetch` receives without changing your branch. `git pull` is fetch plus an update of your branch, by merge or rebase when both sides moved.
 - A tracking branch is linked to a remote branch, so you can type short commands.
 - A rejected push means someone else pushed first: fetch, combine, push again.

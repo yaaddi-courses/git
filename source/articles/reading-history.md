@@ -9,7 +9,7 @@ Every commit you make is a note to your future self, and a history is only usefu
 `git log` lists the saved commits, newest first. For each commit it shows the identifier, the author, the date and the message. It changes nothing. For a long history it opens a pager, where you press space to go on and `q` to leave.
 
 ## SHA {#sha}
-Each commit needs a name that no other commit has. SHA stands for Secure Hash Algorithm, the kind of calculation Git uses to make that name, a long string of 40 characters such as `3f2a9c1e7b...`. The name comes from the content of the commit and of its history, so two different commits never share one, and a changed commit gets a new one. In commands, you can write only the first 7 or so characters, as long as they are unique.
+Each commit needs a name that no other commit has. SHA stands for Secure Hash Algorithm, the kind of calculation Git uses to make that name, a long string such as `3f2a9c1e7b...`, 40 characters in most repositories today and 64 in those that use SHA-256. The name comes from the content of the commit and of its history, so two different commits never share one, and a changed commit gets a new one. In commands, you can write only the first 7 or so characters, as long as they are unique.
 
 ## --oneline {#oneline}
 The option `--oneline` prints each commit on a single line: a short identifier and the first line of the message. It makes a long history fit on a screen, and it is the best first look.
