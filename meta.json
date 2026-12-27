@@ -4,7 +4,7 @@
   "description": "The version control system behind almost every modern codebase — how to actually understand what it's doing, not just memorize commands.",
   "image": "cover.png",
   "file": "git.zip",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "tags": [
     "git",
     "version-control",
@@ -61,6 +61,11 @@
       "version": "1.2.0",
       "date": "2026-12-25",
       "notes": "Updated cards, glossary, unit pictures, and added Learn more articles."
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-12-27",
+      "notes": "Clearer wording and formatting in cards and articles."
     }
   ],
   "toc": [
